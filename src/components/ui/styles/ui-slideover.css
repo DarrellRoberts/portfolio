@@ -80,8 +80,6 @@
   position: fixed;
   inset: 0;
   background: var(--overlay-bg);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
   z-index: 995;
   animation: fadeIn 0.3s ease-in;
 }
@@ -154,17 +152,6 @@
 /* 8. Accessibility & Global Lock */
 :root:has(#header-1_toggle:checked) {
   overflow: hidden; /* Prevent background scrolling */
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    backdrop-filter: blur(0px);
-  }
-  to {
-    opacity: 1;
-    backdrop-filter: blur(10px);
-  }
 }
 
 ._header-1_backdrop-closer {
