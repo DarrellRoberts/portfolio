@@ -8,11 +8,11 @@ import { useWaveUniforms } from "./hooks/useWaveUniforms"
 import { VERTEX_SHADER } from "@/shaders/vertex/wave-main-vertex"
 import { FRAGMENT_SHADER } from "@/shaders/fragment/wave-main-fragment"
 
-export function WaveShaderQuad({
+export const WaveShaderQuad = ({
   isDark,
   reducedMotion,
   timeRef,
-}: WaveSurfaceProps) {
+}: WaveSurfaceProps) => {
   const materialRef = useRef<THREE.ShaderMaterial | null>(null)
 
   const uniformParameters = {

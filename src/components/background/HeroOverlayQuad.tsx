@@ -10,7 +10,7 @@ import { useHeroOverlayQuadUniforms } from "./hooks/useHeroOverlayQuadUniforms"
 import * as THREE from "three"
 import { HeroOverlayProps } from "@/types/Wave"
 
-export function HeroOverlayQuad({ isDark, timeRef }: HeroOverlayProps) {
+export const HeroOverlayQuad = ({ isDark, timeRef }: HeroOverlayProps) => {
   const [target, setTarget] = useState<HeroWaveTarget | null>(() =>
     getHeroWaveTarget(),
   )

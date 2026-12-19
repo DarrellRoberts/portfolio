@@ -36,13 +36,13 @@ export const Hero = () => {
           display: isDark ? "flex" : "none",
         }}
       >
-        <div className="flex flex-col max-sm:w-full w-50 absolute max-md:bottom-auto">
+        <div className="flex flex-col max-sm:w-full w-50 relative max-md:bottom-auto items-center">
           <Image
             onClick={sinkShip}
             className={
               startAnimation
                 ? "sunken-ship-class w-50 h-50 z-1 min-md:absolute min-md:bottom-[37%] min-md:right-[5%]"
-                : "ship-class w-50 h-50 z-1 min-md:absolute min-md:bottom-[37%] min-md:right-[5%]"
+                : "w-50 h-50 z-1 min-md:absolute min-md:bottom-[37%] min-md:right-[0%]"
             }
             src="/ship_dark.webp"
             alt="ship"

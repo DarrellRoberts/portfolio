@@ -66,6 +66,22 @@ export const useWaveUniforms = (uniformParameters: Parameters) => {
     )
   }, [size.width, size.height, uniforms])
 
+  useEffect(() => {
+    const target = isDark ? THEME_PALETTES.dark : THEME_PALETTES.light
+    const applyPalette = (u: typeof uniforms) => {
+      u.uColorBase.value.copy(target.base)
+      u.uColorTrough.value.copy(target.trough)
+      u.uColorCrest.value.copy(target.crest)
+      u.uColorHighlight.value.copy(target.highlight)
+      u.uHighlightStrength.value = target.highlightStrength
+    }
+
+    applyPalette(uniforms)
+    if (materialRef.current?.uniforms) {
+      applyPalette(materialRef.current.uniforms as typeof uniforms)
+    }
+  }, [isDark, uniforms, materialRef])
+
   useFrame((_, delta) => {
     const material = materialRef.current
     if (!material) return
@@ -77,17 +93,11 @@ export const useWaveUniforms = (uniformParameters: Parameters) => {
     timeRef.current = nextTime
 
     const target = isDark ? THEME_PALETTES.dark : THEME_PALETTES.light
-    const blend = 1 - Math.exp(-clampedDelta * 4.5)
-
-    material.uniforms.uColorBase.value.lerp(target.base, blend)
-    material.uniforms.uColorTrough.value.lerp(target.trough, blend)
-    material.uniforms.uColorCrest.value.lerp(target.crest, blend)
-    material.uniforms.uColorHighlight.value.lerp(target.highlight, blend)
-    material.uniforms.uHighlightStrength.value = THREE.MathUtils.lerp(
-      material.uniforms.uHighlightStrength.value,
-      target.highlightStrength,
-      blend,
-    )
+    material.uniforms.uColorBase.value.copy(target.base)
+    material.uniforms.uColorTrough.value.copy(target.trough)
+    material.uniforms.uColorCrest.value.copy(target.crest)
+    material.uniforms.uColorHighlight.value.copy(target.highlight)
+    material.uniforms.uHighlightStrength.value = target.highlightStrength
   })
 
   return uniforms

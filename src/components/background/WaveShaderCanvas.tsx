@@ -5,7 +5,7 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { HeroOverlayQuad } from "./HeroOverlayQuad"
 import { WaveShaderQuad } from "./WaveShaderQuad"
 
-export default function WaveShaderCanvas() {
+const WaveShaderCanvas = () => {
   const { isDark } = useContext(DarkContext)
   const [reducedMotion, setReducedMotion] = useState(false)
   const timeRef = useRef(0)
@@ -54,3 +54,5 @@ export default function WaveShaderCanvas() {
     </Canvas>
   )
 }
+
+export default WaveShaderCanvas

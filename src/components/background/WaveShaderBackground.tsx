@@ -9,7 +9,7 @@ const WaveShaderCanvas = dynamic(() => import("./WaveShaderCanvas"), {
   ssr: false,
 })
 
-export function WaveShaderBackground() {
+export const WaveShaderBackground = () => {
   const [webglReady, setWebglReady] = useState(false)
 
   const hasWebGLSupport = useWebGLSupport()

@@ -113,7 +113,15 @@ export const useHeroOverlayQuadUniforms = (uniformParameters: Parameters) => {
     }
   }, [target, texturesReady, uniforms])
 
-  useFrame((_, delta) => {
+  useEffect(() => {
+    const nextMix = isDark ? 1 : 0
+    uniforms.uThemeMix.value = nextMix
+    if (materialRef.current?.uniforms?.uThemeMix) {
+      materialRef.current.uniforms.uThemeMix.value = nextMix
+    }
+  }, [isDark, uniforms, materialRef])
+
+  useFrame(() => {
     const mesh = meshRef.current
     const material = materialRef.current
     if (!mesh || !material || !target || !texturesReady) return
@@ -153,15 +161,7 @@ export const useHeroOverlayQuadUniforms = (uniformParameters: Parameters) => {
     if (!mesh.visible) return
 
     material.uniforms.uTime.value = timeRef.current
-
-    const clampedDelta = Math.min(delta, 0.1)
-    const targetMix = isDark ? 1 : 0
-    const blend = 1 - Math.exp(-clampedDelta * 8)
-    material.uniforms.uThemeMix.value = THREE.MathUtils.lerp(
-      material.uniforms.uThemeMix.value,
-      targetMix,
-      blend,
-    )
+    material.uniforms.uThemeMix.value = isDarkRef.current ? 1 : 0
   })
 
   return uniforms
