@@ -16,13 +16,11 @@ export const LanguageSelector = () => {
     }
   }
   return (
-    <>
       <div
         className="w-12 cursor-pointer p-1 hover:p-[0px] rounded-full transition-all transition-discrete"
         onClick={handleLocale}
       >
         {locale === "de" ? <IconEN /> : <IconDE />}
       </div>
-    </>
   )
 }

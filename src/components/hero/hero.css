@@ -10,7 +10,7 @@
   animation: move-tumbleweed 4s linear 0s infinite;
 }
 
-@keyframes ship-sway {
+/* @keyframes ship-sway {
   0% {
     transform: rotate(2deg) translateY(1%) translateX(-1%);
   }
@@ -20,7 +20,7 @@
   100% {
     transform: rotate(2deg) translateY(1%) translateX(-1%);
   }
-}
+} */
 
 @keyframes sink-ship {
   20% {
