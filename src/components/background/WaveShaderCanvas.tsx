@@ -5,7 +5,11 @@ import { useContext, useEffect, useRef, useState } from "react"
 import { HeroOverlayQuad } from "./HeroOverlayQuad"
 import { WaveShaderQuad } from "./WaveShaderQuad"
 
-const WaveShaderCanvas = () => {
+type WaveShaderCanvasProps = {
+  onCreated?: () => void
+}
+
+const WaveShaderCanvas = ({ onCreated }: WaveShaderCanvasProps) => {
   const { isDark } = useContext(DarkContext)
   const [reducedMotion, setReducedMotion] = useState(false)
   const timeRef = useRef(0)
@@ -29,6 +33,7 @@ const WaveShaderCanvas = () => {
       flat
       dpr={[1, 1.5]}
       frameloop="always"
+      onCreated={onCreated}
       camera={{
         position: [0, 0, WAVE_CAMERA_Z],
         fov: WAVE_CAMERA_FOV,

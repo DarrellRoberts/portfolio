@@ -1,5 +1,7 @@
+import { useCallback } from "react"
+
 export const useWebGLSupport = () => {
-  const hasWebGLSupport = (): boolean => {
+  return useCallback((): boolean => {
     if (typeof window === "undefined") return false
     try {
       const canvas = document.createElement("canvas")
@@ -7,11 +9,18 @@ export const useWebGLSupport = () => {
         canvas.getContext("webgl2") ||
         canvas.getContext("webgl") ||
         canvas.getContext("experimental-webgl")
-      return Boolean(gl)
+
+      if (!gl) return false
+
+      if ("getExtension" in gl) {
+        ;(gl as WebGLRenderingContext)
+          .getExtension("WEBGL_lose_context")
+          ?.loseContext()
+      }
+
+      return true
     } catch {
       return false
     }
-  }
-
-  return hasWebGLSupport
+  }, [])
 }
