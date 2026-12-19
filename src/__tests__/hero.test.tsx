@@ -34,16 +34,16 @@ describe("Hero", () => {
 
     expect(heroImage).toBeInTheDocument()
   })
-  it("renders waves", () => {
+  it("renders ship in dark mode", () => {
     render(
       <MockDarkProvider isDark={true}>
         <Hero />
       </MockDarkProvider>,
     )
 
-    const heroWaves = screen.getByTestId("hero-waves")
+    const shipImage = screen.getByAltText("ship")
 
-    expect(heroWaves).toBeInTheDocument()
+    expect(shipImage).toBeInTheDocument()
   })
   it("renders tumbleweed when cactus clicked", async () => {
     const user = userEvent.setup()
