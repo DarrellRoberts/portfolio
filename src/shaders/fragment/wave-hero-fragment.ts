@@ -18,6 +18,7 @@ export const HERO_FRAGMENT_SHADER = /* glsl */ `
   uniform float uBoxAspect;
   uniform float uTexAspectDark;
   uniform float uTexAspectLight;
+  uniform float uDistortionScale;
 
   varying vec2 vUv;
 
@@ -58,9 +59,9 @@ export const HERO_FRAGMENT_SHADER = /* glsl */ `
   void main() {
     vec2 planePos = projectToWavePlane(vUv);
 
-    // Single-pass exact analytical height + slope synced 1:1 with the background waves
     vec3 hs = waveHeightAndSlope(planePos, uTime);
-    vec2 waveOffset = vec2(hs.y * 0.015, hs.z * 0.015 - hs.x * 0.024);
+    vec2 waveOffset =
+      vec2(hs.y * 0.015, hs.z * 0.015 - hs.x * 0.024) * uDistortionScale;
 
     vec2 uvDark = containUv(vUv, uBoxAspect, uTexAspectDark) + waveOffset;
     vec2 uvLight = containUv(vUv, uBoxAspect, uTexAspectLight) + waveOffset;
@@ -78,7 +79,6 @@ export const HERO_FRAGMENT_SHADER = /* glsl */ `
 
     vec3 rgb = mix(rgbLight, rgbDark, uThemeMix) / alpha;
 
-    // Whisper-soft light catch as a wave crest sweeps across the graphic
     float crestLift = smoothstep(-0.15, 0.34, hs.x) * 0.07;
     rgb = mix(rgb, rgb * (1.0 + crestLift), alpha);
 

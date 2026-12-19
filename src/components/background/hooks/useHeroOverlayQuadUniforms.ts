@@ -45,6 +45,7 @@ export const useHeroOverlayQuadUniforms = (uniformParameters: Parameters) => {
       uBoxAspect: { value: 1 / 0.7 },
       uTexAspectDark: { value: 1 / 0.7 },
       uTexAspectLight: { value: 1 / 0.7 },
+      uDistortionScale: { value: 1 },
     }),
     [],
   )
@@ -142,6 +143,10 @@ export const useHeroOverlayQuadUniforms = (uniformParameters: Parameters) => {
         )
         material.uniforms.uViewportAspect.value = vw / vh
         material.uniforms.uBoxAspect.value = rect.width / rect.height
+        material.uniforms.uDistortionScale.value = Math.min(
+          1,
+          Math.max(0.4, 360 / Math.max(rect.width, 1)),
+        )
       }
     }
 

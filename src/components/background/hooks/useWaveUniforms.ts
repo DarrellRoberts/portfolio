@@ -71,7 +71,7 @@ export const useWaveUniforms = (uniformParameters: Parameters) => {
     if (!material) return
 
     const clampedDelta = Math.min(delta, 0.1)
-    const speedScale = reducedMotion ? 0.2 : 1.0
+    const speedScale = reducedMotion ? 0.12 : 0.45
     const nextTime = material.uniforms.uTime.value + clampedDelta * speedScale
     material.uniforms.uTime.value = nextTime
     timeRef.current = nextTime
